@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESSCO Qatar — Screen Layouts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-bg: #0A1828;
+      --c-panel: #102338;
+      --c-line: rgba(255, 255, 255, 0.14);
+      --c-text: #FFFFFF;
+      --c-text-soft: rgba(255, 255, 255, 0.6);
+      --c-accent: #E2531A;
+      --c-frame: #FFFFFF;
+      --font-display: "Archivo", "Arial", sans-serif;
+      --font-body: "Inter", "Segoe UI", "Arial", sans-serif;
+      --font-mono: "IBM Plex Mono", "Consolas", monospace;
+      --fw-black: 800;
+      --fs-xs: 0.75rem;
+      --fs-sm: 0.875rem;
+      --fs-lg: 1.5rem;
+      --sp-0: 0;
+      --sp-2: 0.5rem;
+      --sp-3: 0.75rem;
+      --sp-4: 1rem;
+      --sp-6: 1.5rem;
+      --sp-8: 2.5rem;
+      --radius: 10px;
+      --radius-pill: 999px;
+      --border: 1px;
+      --border-frame: 8px;
+      /* Device frames: native size and preview scale */
+      --desktop-w: 1440px;
+      --desktop-h: 1600px;
+      --desktop-scale: 0.45;
+      --tablet-w: 820px;
+      --tablet-h: 1800px;
+      --tablet-scale: 0.4;
+      --mobile-w: 390px;
+      --mobile-h: 1286px;
+      --mobile-scale: 0.56;
+    }
+    * { box-sizing: border-box; margin: var(--sp-0); padding: var(--sp-0); }
+    body { display: flex; flex-direction: column; gap: var(--sp-6); padding: var(--sp-8); background: var(--c-bg); color: var(--c-text); font-family: var(--font-body); }
+    .viewer-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--sp-4); }
+    .viewer-title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: var(--fw-black); }
+    .viewer-sub { font-size: var(--fs-sm); color: var(--c-text-soft); }
+    .page-tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+    .page-tab { padding: var(--sp-2) var(--sp-4); font-family: var(--font-body); font-size: var(--fs-sm); color: var(--c-text); background: transparent; border: var(--border) solid var(--c-line); border-radius: var(--radius-pill); cursor: pointer; }
+    .page-tab-active { background: var(--c-accent); border-color: var(--c-accent); }
+    .device-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-6); }
+    .device { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .device-label { display: flex; gap: var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--c-text-soft); text-transform: uppercase; }
+    .device-label-name { color: var(--c-text); }
+    .device-frame { display: flex; overflow: hidden; background: var(--c-frame); border: var(--border-frame) solid var(--c-panel); border-radius: var(--radius); }
+    .device-frame iframe { border: none; transform-origin: top left; flex: 0 0 auto; }
+    .device-desktop .device-frame { width: calc(var(--desktop-w) * var(--desktop-scale) + 2 * var(--border-frame)); height: calc(var(--desktop-h) * var(--desktop-scale) + 2 * var(--border-frame)); }
+    .device-desktop iframe { width: var(--desktop-w); height: var(--desktop-h); transform: scale(var(--desktop-scale)); }
+    .device-tablet .device-frame { width: calc(var(--tablet-w) * var(--tablet-scale) + 2 * var(--border-frame)); height: calc(var(--tablet-h) * var(--tablet-scale) + 2 * var(--border-frame)); }
+    .device-tablet iframe { width: var(--tablet-w); height: var(--tablet-h); transform: scale(var(--tablet-scale)); }
+    .device-mobile .device-frame { width: calc(var(--mobile-w) * var(--mobile-scale) + 2 * var(--border-frame)); height: calc(var(--mobile-h) * var(--mobile-scale) + 2 * var(--border-frame)); }
+    .device-mobile iframe { width: var(--mobile-w); height: var(--mobile-h); transform: scale(var(--mobile-scale)); }
+  </style>
+</head>
+<body>
+  <header class="viewer-head">
+    <div>
+      <h1 class="viewer-title">ESSCO Qatar — screen layouts</h1>
+      <p class="viewer-sub">Each frame is a live page: scroll inside it to see the full layout.</p>
+    </div>
+    <nav class="page-tabs" aria-label="Pages">
+      <button class="page-tab page-tab-active" data-page="index.html">Home</button>
+      <button class="page-tab" data-page="about.html">About</button>
+      <button class="page-tab" data-page="products.html">Products</button>
+      <button class="page-tab" data-page="resources.html">Resources</button>
+      <button class="page-tab" data-page="certificate.html">Certificate</button>
+      <button class="page-tab" data-page="contact.html">Contact</button>
+    </nav>
+  </header>
+
+  <section class="device-row">
+    <div class="device device-desktop">
+      <p class="device-label"><span class="device-label-name">Desktop</span><span>1440 px</span></p>
+      <div class="device-frame"><iframe src="index.html" title="Desktop preview"></iframe></div>
+    </div>
+    <div class="device device-tablet">
+      <p class="device-label"><span class="device-label-name">Tablet</span><span>820 px</span></p>
+      <div class="device-frame"><iframe src="index.html" title="Tablet preview"></iframe></div>
+    </div>
+    <div class="device device-mobile">
+      <p class="device-label"><span class="device-label-name">Mobile</span><span>390 px</span></p>
+      <div class="device-frame"><iframe src="index.html" title="Mobile preview"></iframe></div>
+    </div>
+  </section>
+
+  <script>
+    const tabs = document.querySelectorAll(".page-tab");
+    const frames = document.querySelectorAll(".device-frame iframe");
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("page-tab-active"));
+        tab.classList.add("page-tab-active");
+        frames.forEach((f) => { f.src = tab.dataset.page; });
+      });
+    });
+  </script>
+</body>
+</html>
